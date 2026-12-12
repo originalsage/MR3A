@@ -374,6 +374,7 @@ jobs:
         shell: bash
         run: |
           # 安装 ImageMagick（如果未安装）
+          brew install python@3.15 || brew link --overwrite python@3.15
           brew install imagemagick
 
           # 转换 PNG 到 ICO
