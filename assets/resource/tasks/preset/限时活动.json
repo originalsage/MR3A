@@ -54,6 +54,10 @@
                 {
                     "name": "须弥幻境",
                     "enabled": false
+                },
+                {
+                    "name": "雪落忍界",
+                    "enabled": false
                 }
             ]
         }

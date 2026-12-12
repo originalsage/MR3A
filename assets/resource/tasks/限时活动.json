@@ -121,7 +121,7 @@
             "group": [
                 "限时活动"
             ],
-            "description": "完成每日任务：随机选卡；一直刷：忍村五虎 + 老板娘。"
+            "description": "<span style=\"color:deepskyblue;font-size:15px\"><strong>完成每日任务</strong>：随机选卡；<strong>一直刷</strong>：忍村五虎 + 老板娘。</span>"
         },
         {
             "name": "决胜狭路",
@@ -137,6 +137,17 @@
             "group": [
                 "限时活动"
             ]
+        },
+        {
+            "name": "雪落忍界",
+            "entry": "雪落忍界entry",
+            "option": [
+                "雪落忍界运行方式"
+            ],
+            "group": [
+                "限时活动"
+            ],
+            "description": "<span style=\"color:deepskyblue;font-size:15px\">● <strong>前置要求</strong>：单人模式需至少 <strong>5 个加点</strong>，并点开右侧黄色主干最后一个天赋“圣物拟态”；需<strong>解锁白珍珠</strong>。进度为 0 的玩家也可挂机使用，但效率较低，建议挂机时看到白色珍珠手动点击拾取以解锁图鉴，并在满 5 个加点后优先解锁上述位置天赋。<br/><br/>● <strong>配置失败补救</strong>：若初始备战页面选择配置失败，可手动将白珍珠放置于敏捷位并选择飞剑天赋，进入下一章后依次点击右上角设置 → 左上角设置 → 暂时离开，并重新运行脚本，脚本即可识别上一轮游戏并继续。<br/><br/>● <strong>难度</strong>：脚本不选择难度，默认沿用上一轮难度；建议任务刷满后做每日任务时选择最低难度。</span>"
         }
     ],
     "option": {
@@ -1353,6 +1364,35 @@
                                 "老板娘",
                                 "忍村5虎"
                             ]
+                        }
+                    }
+                }
+            ]
+        },
+        "雪落忍界运行方式": {
+            "type": "select",
+            "label": "运行方式",
+            "default_case": "完成每日任务",
+            "cases": [
+                {
+                    "name": "完成每日任务",
+                    "pipeline_override": {
+                        "雪落忍界跳过检查每日任务": {
+                            "enabled": false
+                        },
+                        "雪落忍界退回雪落忍界主页面检查每日任务": {
+                            "enabled": true
+                        }
+                    }
+                },
+                {
+                    "name": "一直刷",
+                    "pipeline_override": {
+                        "雪落忍界跳过检查每日任务": {
+                            "enabled": true
+                        },
+                        "雪落忍界退回雪落忍界主页面检查每日任务": {
+                            "enabled": false
                         }
                     }
                 }

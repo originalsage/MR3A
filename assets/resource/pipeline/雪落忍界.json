@@ -1,0 +1,2611 @@
+{
+    "雪落忍界打完一个boss后回到了雪落忍界主页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    907,
+                    2,
+                    372,
+                    140
+                ],
+                "expected": [
+                    "商店",
+                    "任务",
+                    "排行榜"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界进入了雪落忍界主页面"
+        ]
+    },
+    "雪落忍界从单局页面进入了选关页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    11,
+                    2,
+                    423,
+                    157
+                ],
+                "expected": [
+                    "战斗内用"
+                ]
+            }
+        },
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "EnableNode",
+                "custom_action_param": {
+                    "node_name": "雪落忍界点击无量尊者"
+                }
+            }
+        },
+        "next": [
+            "雪落忍界进入了选关页面"
+        ]
+    },
+    "雪落忍界再次发现boss不放大招": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    780,
+                    43,
+                    112,
+                    55
+                ],
+                "expected": [
+                    "×\\d",
+                    "x\\d",
+                    "X\\d"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界多人模式点击武器"
+        ]
+    },
+    "雪落忍界结算确定返回按钮": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    379,
+                    576,
+                    534,
+                    140
+                ],
+                "expected": [
+                    "点击此处返回"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界识别到进入了战斗": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    10,
+                    560,
+                    162,
+                    159
+                ],
+                "template": [
+                    "进入战斗中.png"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 600000,
+        "next": [
+            "[JumpBack]雪落忍界调用fight",
+            "[JumpBack]雪落忍界点击选择buff",
+            "[JumpBack]雪落忍界结算确定返回按钮",
+            "雪落忍界再次发现boss",
+            "雪落忍界战斗结束回到多人模式页面"
+        ]
+    },
+    "雪落忍界调用fight": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    10,
+                    560,
+                    162,
+                    159
+                ],
+                "template": [
+                    "进入战斗中.png"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界降低fight识别速度",
+            "fight"
+        ]
+    },
+    "雪落忍界降低fight识别速度": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    10,
+                    560,
+                    162,
+                    159
+                ],
+                "template": [
+                    "进入战斗中.png"
+                ]
+            }
+        },
+        "post_delay": 2000
+    },
+    "雪落忍界再次发现boss": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    780,
+                    43,
+                    112,
+                    55
+                ],
+                "expected": [
+                    "×\\d",
+                    "x\\d",
+                    "X\\d"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界再次发现boss不放大招",
+            "雪落忍界第二个boss挂机结束"
+        ]
+    },
+    "雪落忍界点开了多人模式": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    532,
+                    541,
+                    574,
+                    152
+                ],
+                "expected": [
+                    "战斗加成",
+                    "创建队伍"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界对何罗神伤害高于400万",
+            "雪落忍界对何罗神伤害低于400万"
+        ]
+    },
+    "雪落忍界点击二号雪花": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    472,
+                    106,
+                    689,
+                    155
+                ],
+                "template": [
+                    "雪落忍界亮雪花.png"
+                ],
+                "index": 1
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]雪落忍界点击雪花确定",
+            "[JumpBack]雪落忍界点击关闭纯净雪花",
+            "雪落忍界点击三号雪花"
+        ]
+    },
+    "雪落忍界点击三号雪花": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    472,
+                    106,
+                    689,
+                    155
+                ],
+                "template": [
+                    "雪落忍界亮雪花.png"
+                ],
+                "index": 2
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]雪落忍界点击雪花确定",
+            "[JumpBack]雪落忍界点击关闭纯净雪花",
+            "雪落忍界点击四号雪花"
+        ]
+    },
+    "雪落忍界点击四号雪花": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    472,
+                    106,
+                    689,
+                    155
+                ],
+                "template": [
+                    "雪落忍界亮雪花.png"
+                ],
+                "index": 3
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]雪落忍界点击雪花确定",
+            "[JumpBack]雪落忍界点击关闭纯净雪花",
+            "雪落忍界点击五号雪花"
+        ]
+    },
+    "雪落忍界点击五号雪花": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    472,
+                    106,
+                    689,
+                    155
+                ],
+                "template": [
+                    "雪落忍界亮雪花.png"
+                ],
+                "index": 4
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]雪落忍界点击雪花确定",
+            "[JumpBack]雪落忍界点击关闭纯净雪花",
+            "雪落忍界任务完成"
+        ]
+    },
+    "雪落忍界任务完成回到了主页面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    4,
+                    136,
+                    434,
+                    459
+                ],
+                "template": [
+                    "主页面.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "action": {
+            "type": "StopTask"
+        },
+        "focus": "任务完成：雪落忍界✅"
+    },
+    "雪落忍界多人模式点击技能0": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    496,
+                    570,
+                    50,
+                    50
+                ]
+            }
+        },
+        "post_delay": 1500
+    },
+    "雪落忍界多人模式点击技能1": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    610,
+                    570,
+                    50,
+                    50
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界多人模式点击技能0"
+        ]
+    },
+    "雪落忍界多人模式点击技能2": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    724,
+                    570,
+                    50,
+                    50
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界多人模式点击技能1"
+        ]
+    },
+    "雪落忍界多人模式点击武器": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    360,
+                    612,
+                    41,
+                    34
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界多人模式点击技能2"
+        ]
+    },
+    "雪落忍界第二个boss挂机结束": {
+        "next": [
+            "雪落忍界再次发现boss",
+            "雪落忍界第二个boss真挂机结束"
+        ]
+    },
+    "雪落忍界跳过检查每日任务": {
+        "enabled": false,
+        "next": [
+            "雪落忍界点击单人模式"
+        ]
+    },
+    "雪落忍界初始战备调整失败准备直接进入下一章": {
+        "next": [
+            "雪落忍界关闭圣物宝箱后回到单局页面"
+        ]
+    },
+    "创意工坊点击下一页_副本40": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    912,
+                    519,
+                    346,
+                    151
+                ],
+                "expected": [
+                    "下一页"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1039,
+                    642,
+                    105,
+                    40
+                ]
+            }
+        }
+    },
+    "重置节点雪落忍界只识别到选关页面计数": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount",
+                "custom_action_param": {
+                    "node_name": "雪落忍界只识别到选关页面计数"
+                }
+            }
+        },
+        "next": [
+            "雪落忍界盲点下一关"
+        ]
+    },
+    "重置雪落忍界内部节点计数器": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "ResetCount"
+            }
+        },
+        "next": [
+            "任意位置开始雪落忍界"
+        ]
+    },
+    "雪落忍界bossfight": {
+        "pre_delay": 0,
+        "post_delay": 0,
+        "rate_limit": 100,
+        "next": [
+            "[JumpBack]雪落忍界boss存活点击大招",
+            "雪落忍界未发现boss存活"
+        ]
+    },
+    "雪落忍界boss存活点击主武器": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    381,
+                    625,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界boss存活点击副武器"
+        ]
+    },
+    "雪落忍界boss存活点击副武器": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    896,
+                    625,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界boss存活点击卡牌1"
+        ]
+    },
+    "雪落忍界boss存活点击卡牌1": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    522,
+                    615,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界boss存活点击武器4"
+        ]
+    },
+    "雪落忍界boss存活点击大招": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    780,
+                    43,
+                    112,
+                    55
+                ],
+                "expected": [
+                    "×\\d",
+                    "x\\d",
+                    "X\\d"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    88,
+                    350,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界boss存活点击主武器"
+        ]
+    },
+    "雪落忍界boss存活点击武器3": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    306,
+                    534,
+                    1,
+                    1
+                ]
+            }
+        },
+        "repeat": 10,
+        "repeat_delay": 200,
+        "post_delay": 0
+    },
+    "雪落忍界boss存活点击武器4": {
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    968,
+                    528,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界boss存活点击武器3"
+        ]
+    },
+    "雪落忍界boss死了或者自己死了": {},
+    "雪落忍界entry": {
+        "next": [
+            "[JumpBack]雪落忍界入口",
+            "雪落忍界任务出错"
+        ]
+    },
+    "雪落忍界任务出错": {
+        "focus": "任务出错：雪落忍界❌"
+    },
+    "雪落忍界任务完成回去庆功": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    871,
+                    224,
+                    266,
+                    171
+                ],
+                "expected": [
+                    "任务完成"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    885,
+                    404,
+                    114,
+                    184
+                ]
+            }
+        }
+    },
+    "雪落忍界入口": {
+        "max_hit": 1,
+        "next": [
+            "重置雪落忍界内部节点计数器"
+        ]
+    },
+    "雪落忍界关闭圣物宝箱": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    682,
+                    87,
+                    487,
+                    511
+                ],
+                "expected": [
+                    "暂无圣物配置",
+                    "^凝气草$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1168,
+                    81,
+                    17,
+                    22
+                ]
+            }
+        }
+    },
+    "雪落忍界关闭圣物宝箱后回到单局页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    13,
+                    8,
+                    435,
+                    133
+                ],
+                "expected": [
+                    "单局",
+                    "尚未开始"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界点击确认选择",
+            "[JumpBack]雪落忍界点击上方万剑选择",
+            "[JumpBack]雪落忍界点击无量尊者",
+            "[JumpBack]雪落忍界点击生命",
+            "[JumpBack]雪落忍界识别到选择秘籍",
+            "[JumpBack]雪落忍界点击首领和进入战斗和继续前往",
+            "[JumpBack]雪落忍界点击精练和秘籍",
+            "[JumpBack]雪落忍界点击魂灯",
+            "[JumpBack]雪落忍界关闭无量尊者",
+            "[JumpBack]雪落忍界向左移动",
+            "雪落忍界从单局页面进入了选关页面"
+        ]
+    },
+    "雪落忍界关闭无量尊者": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    308,
+                    257,
+                    356,
+                    249
+                ],
+                "expected": [
+                    "无量",
+                    "冷血"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1120,
+                    149,
+                    30,
+                    21
+                ]
+            }
+        },
+        "post_delay": 1000,
+        "next": [
+            "雪落忍界关闭节点雪落忍界点击无量尊者"
+        ]
+    },
+    "雪落忍界关闭装备页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    319,
+                    116,
+                    657,
+                    170
+                ],
+                "expected": [
+                    "未选择",
+                    "未装备"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1151,
+                    99,
+                    19,
+                    21
+                ]
+            }
+        }
+    },
+    "雪落忍界再再次未发现boss存活": {
+        "pre_delay": 0,
+        "post_delay": 400,
+        "next": [
+            "雪落忍界重新识别到boss存活",
+            "雪落忍界boss死了或者自己死了"
+        ]
+    },
+    "雪落忍界再次未发现boss存活": {
+        "pre_delay": 0,
+        "post_delay": 800,
+        "next": [
+            "雪落忍界重新识别到boss存活",
+            "雪落忍界再再次未发现boss存活"
+        ]
+    },
+    "雪落忍界点击多人模式": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    278,
+                    208,
+                    714,
+                    327
+                ],
+                "expected": [
+                    "多人模式"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800,
+        "next": [
+            "[JumpBack]雪落忍界关闭上次结算弹窗",
+            "雪落忍界点击多人模式",
+            "雪落忍界点开了多人模式"
+        ]
+    },
+    "雪落忍界只识别到选关页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    3,
+                    3,
+                    414,
+                    138
+                ],
+                "expected": [
+                    "战斗内用"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界任务完成回去庆功",
+            "雪落忍界只识别到选关页面计数",
+            "重置节点雪落忍界只识别到选关页面计数"
+        ]
+    },
+    "雪落忍界只识别到选关页面计数": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "Count",
+                "custom_recognition_param": {
+                    "target": 5
+                }
+            }
+        }
+    },
+    "雪落忍界向左移动": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    13,
+                    8,
+                    435,
+                    133
+                ],
+                "expected": [
+                    "单局",
+                    "尚未开始"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    80,
+                    600,
+                    43,
+                    40
+                ]
+            }
+        },
+        "post_delay": 900
+    },
+    "雪落忍界回到了雪落忍界主页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    907,
+                    2,
+                    372,
+                    140
+                ],
+                "expected": [
+                    "商店",
+                    "任务",
+                    "排行榜"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界进入了雪落忍界主页面"
+        ]
+    },
+    "雪落忍界圣物宝箱暂无圣物配置页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    682,
+                    87,
+                    487,
+                    511
+                ],
+                "expected": [
+                    "暂无圣物配置"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界关闭圣物宝箱后回到单局页面",
+            "[JumpBack]雪落忍界关闭圣物宝箱"
+        ]
+    },
+    "雪落忍界圣物宝箱页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    682,
+                    87,
+                    487,
+                    511
+                ],
+                "expected": [
+                    "^凝气草$"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点开了珍珠",
+            "[JumpBack]雪落忍界点击珍珠"
+        ]
+    },
+    "雪落忍界在主页面则点击任务": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    912,
+                    0,
+                    357,
+                    144
+                ],
+                "expected": [
+                    "任务"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界悬赏讨伐失败": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    500,
+                    465,
+                    285,
+                    247
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界未发现boss存活": {
+        "pre_delay": 0,
+        "post_delay": 1200,
+        "next": [
+            "雪落忍界重新识别到boss存活",
+            "雪落忍界再次未发现boss存活"
+        ]
+    },
+    "雪落忍界核心节点": {
+        "timeout": 50000,
+        "next": [
+            "雪落忍界识别到关卡",
+            "[JumpBack]雪落忍界点击生命",
+            "[JumpBack]雪落忍界识别到选择秘籍",
+            "[JumpBack]雪落忍界点击首领和进入战斗和继续前往",
+            "[JumpBack]雪落忍界点击宝箱",
+            "[JumpBack]雪落忍界点击精练和秘籍",
+            "[JumpBack]雪落忍界点击圣物和秘籍",
+            "[JumpBack]雪落忍界点击魂灯",
+            "[JumpBack]雪落忍界只识别到选关页面",
+            "雪落忍界结算页面"
+        ]
+    },
+    "雪落忍界每日任务完成了": {
+        "next": [
+            "[JumpBack]雪落忍界点击蓝色叉叉",
+            "雪落忍界点击多人模式"
+        ]
+    },
+    "雪落忍界每日任务未完成": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    866,
+                    151,
+                    233,
+                    220
+                ],
+                "expected": [
+                    "\\d/\\d"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界点击领取确定",
+            "[JumpBack]雪落忍界点击领取",
+            "[JumpBack]雪落忍界点击蓝色叉叉",
+            "雪落忍界点击单人模式"
+        ]
+    },
+    "雪落忍界没有发现目标秘籍": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    256,
+                    270,
+                    119,
+                    25
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击确认领悟",
+            "雪落忍界没有发现确认领悟按钮"
+        ]
+    },
+    "雪落忍界没有发现确认领悟按钮": {},
+    "雪落忍界点击上方万剑选择": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    693,
+                    179,
+                    466,
+                    228
+                ],
+                "expected": [
+                    "选择"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界点击出战": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    598,
+                    538,
+                    474,
+                    141
+                ],
+                "expected": [
+                    "出战"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击切换雷枭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    614,
+                    204,
+                    469,
+                    130
+                ],
+                "expected": [
+                    "无外居合",
+                    "血影"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    49,
+                    414,
+                    42,
+                    34
+                ]
+            }
+        }
+    },
+    "雪落忍界点击单人模式": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    278,
+                    208,
+                    714,
+                    327
+                ],
+                "expected": [
+                    "单人模式"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "雪落忍界进入了选关页面",
+            "雪落忍界进入了单局备战页面",
+            "雪落忍界点击单人模式"
+        ]
+    },
+    "雪落忍界点击圣物和秘籍": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    210,
+                    1280,
+                    240
+                ],
+                "template": [
+                    "雪落忍界圣物.png",
+                    "雪落忍界秘籍.png",
+                    "雪落忍界幽冥之魂.png",
+                    "雪落忍界优子.png"
+                ],
+                "threshold": [
+                    0.8
+                ],
+                "order_by": "Score"
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击圣物图鉴": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    5,
+                    167,
+                    1243,
+                    381
+                ],
+                "expected": [
+                    "^圣物图鉴$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    0,
+                    140,
+                    0,
+                    0
+                ]
+            }
+        }
+    },
+    "雪落忍界点击圣物图鉴宝箱": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    300,
+                    1280,
+                    300
+                ],
+                "template": [
+                    "雪落忍界圣物宝箱.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击宝箱": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    400,
+                    1280,
+                    240
+                ],
+                "template": [
+                    "雪落忍界宝箱.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800
+    },
+    "雪落忍界点击小手": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    250,
+                    373,
+                    431,
+                    279
+                ],
+                "template": [
+                    "雪落忍界小手.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击拉完了的秘籍右边的秘籍": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": "雪落忍界点击拉完了的秘籍左边的秘籍",
+                "target_offset": [
+                    250,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击确认领悟"
+        ]
+    },
+    "雪落忍界点击拉完了的秘籍左边的秘籍": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    170,
+                    338,
+                    936,
+                    190
+                ],
+                "expected": [
+                    "^走火入魔$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    -250,
+                    0,
+                    0,
+                    0
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击拉完了的秘籍右边的秘籍"
+        ]
+    },
+    "雪落忍界点击无量尊者": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    105,
+                    1280,
+                    200
+                ],
+                "template": [
+                    "雪落忍界无量尊者.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界点击珍珠": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    57,
+                    54,
+                    601,
+                    599
+                ],
+                "template": [
+                    "雪落忍界珍珠.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击生命": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    340,
+                    198,
+                    592,
+                    311
+                ],
+                "template": [
+                    "雪落忍界生命.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击确认选择": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    414,
+                    392,
+                    454,
+                    152
+                ],
+                "expected": [
+                    "确认选择"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界点击确认领悟": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    425,
+                    626,
+                    460,
+                    92
+                ],
+                "expected": [
+                    "确认领悟"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击第一梯队目标秘籍": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    170,
+                    338,
+                    936,
+                    190
+                ],
+                "expected": [
+                    "^神勇无惧$",
+                    "^裸衣$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "雪落忍界点击确认领悟",
+            "雪落忍界没有发现确认领悟按钮"
+        ]
+    },
+    "雪落忍界点击第二梯队目标秘籍": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    170,
+                    338,
+                    936,
+                    190
+                ],
+                "expected": [
+                    "^护盾强化$",
+                    "^防御强化$",
+                    "^生命强化$",
+                    "^治疗强化$",
+                    "^强食$",
+                    "^龟甲$",
+                    "^蛭牙$",
+                    "^不可一世$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "雪落忍界点击确认领悟",
+            "雪落忍界没有发现确认领悟按钮"
+        ]
+    },
+    "雪落忍界点击精练和秘籍": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    400,
+                    1280,
+                    250
+                ],
+                "template": [
+                    "雪落忍界精炼按钮.png",
+                    "雪落忍界地上秘籍.png"
+                ],
+                "threshold": [
+                    0.8
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击蓝色叉叉": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    490,
+                    47,
+                    340,
+                    146
+                ],
+                "expected": [
+                    "每日任务"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1180,
+                    102,
+                    15,
+                    17
+                ]
+            }
+        },
+        "post_delay": 1500
+    },
+    "雪落忍界点击装备": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1022,
+                    450,
+                    248,
+                    207
+                ],
+                "template": [
+                    "雪落忍界装备.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 800,
+        "next": [
+            "雪落忍界关闭圣物宝箱后回到单局页面",
+            "[JumpBack]雪落忍界关闭装备页面"
+        ]
+    },
+    "雪落忍界点击返回佛堂": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    397,
+                    612,
+                    488,
+                    106
+                ],
+                "expected": [
+                    "点击此处",
+                    "返回主界面"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击选择为初始圣物": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    703,
+                    246,
+                    465,
+                    381
+                ],
+                "expected": [
+                    "选择为初始圣物"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界点击选择角色": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    557,
+                    142,
+                    454,
+                    464
+                ],
+                "expected": [
+                    "选择角色"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "next": [
+            "雪落忍界确认是雷枭",
+            "[JumpBack]雪落忍界点击切换雷枭"
+        ]
+    },
+    "雪落忍界点击雪落忍界": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    8,
+                    70,
+                    1259,
+                    233
+                ],
+                "template": [
+                    "雪落忍界.png"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1500,
+        "next": [
+            "[JumpBack]创意工坊点击下一页_副本40",
+            "雪落忍界进入了雪落忍界主页面",
+            "雪落忍界点击雪落忍界"
+        ]
+    },
+    "雪落忍界点击领取": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    822,
+                    155,
+                    287,
+                    216
+                ],
+                "expected": [
+                    "^领取奖励$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击领取确定": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    475,
+                    553,
+                    362,
+                    165
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击首领和进入战斗和继续前往": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    0,
+                    300,
+                    1280,
+                    300
+                ],
+                "expected": [
+                    "^进入战斗$",
+                    "^首领$",
+                    "^继续前往$",
+                    "^确认$",
+                    "^确认精炼$",
+                    "^进入下一章$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击魂灯": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    380,
+                    1280,
+                    200
+                ],
+                "template": [
+                    "雪落忍界魂灯.png",
+                    "雪落忍界老板娘.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点开了每日任务": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    478,
+                    76,
+                    317,
+                    97
+                ],
+                "expected": [
+                    "每日任务"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界点击领取确定",
+            "[JumpBack]雪落忍界点击领取",
+            "雪落忍界每日任务未完成",
+            "雪落忍界每日任务完成了"
+        ]
+    },
+    "雪落忍界点开了珍珠": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    692,
+                    84,
+                    476,
+                    520
+                ],
+                "expected": [
+                    "珍珠"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界点击选择为初始圣物",
+            "[JumpBack]雪落忍界点击小手",
+            "雪落忍界识别到装备",
+            "雪落忍界识别到解锁天赋后则点击关闭"
+        ]
+    },
+    "雪落忍界盲点下一关": {
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1080,
+                    380,
+                    110,
+                    80
+                ]
+            }
+        }
+    },
+    "雪落忍界确认在主页面": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    500,
+                    712
+                ],
+                "template": [
+                    "主页面.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "next": [
+            "雪落忍界进入集会所"
+        ]
+    },
+    "雪落忍界确认是雷枭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    612,
+                    198,
+                    486,
+                    143
+                ],
+                "expected": [
+                    "彻空降雷",
+                    "雷枭"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界选完角色回到单局页面",
+            "[JumpBack]雪落忍界点击出战"
+        ]
+    },
+    "雪落忍界结算页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    668,
+                    67,
+                    228,
+                    404
+                ],
+                "expected": [
+                    "^关卡用时$",
+                    "^圣物装备$"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]雪落忍界点击返回佛堂",
+            "雪落忍界回到了雪落忍界主页面"
+        ]
+    },
+    "雪落忍界识别到boss点击上翻": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    780,
+                    43,
+                    112,
+                    55
+                ],
+                "expected": [
+                    "×\\d",
+                    "x\\d",
+                    "X\\d"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1106,
+                    620,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0,
+        "next": [
+            "雪落忍界bossfight"
+        ]
+    },
+    "雪落忍界识别到关卡": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    2,
+                    259,
+                    89
+                ],
+                "expected": [
+                    "\\d\\d\\d\\d"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "timeout": 30000,
+        "next": [
+            "[JumpBack]雪落忍界识别到boss点击上翻",
+            "[JumpBack]雪落忍界识别到关卡点击滑步",
+            "雪落忍界进入关卡后识别到选关",
+            "雪落忍界结算页面"
+        ]
+    },
+    "雪落忍界识别到关卡点击滑步": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    1020,
+                    2,
+                    259,
+                    89
+                ],
+                "expected": [
+                    "\\d\\d\\d\\d"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    205,
+                    623,
+                    1,
+                    1
+                ]
+            }
+        },
+        "post_delay": 0
+    },
+    "雪落忍界识别到装备": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1022,
+                    450,
+                    248,
+                    207
+                ],
+                "template": [
+                    "雪落忍界装备.png"
+                ]
+            }
+        },
+        "pre_delay": 400,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    138,
+                    382,
+                    37,
+                    43
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击装备"
+        ]
+    },
+    "雪落忍界识别到选择秘籍": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    500,
+                    38,
+                    285,
+                    122
+                ],
+                "expected": [
+                    "选择秘籍"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击第一梯队目标秘籍",
+            "雪落忍界点击第二梯队目标秘籍",
+            "雪落忍界点击拉完了的秘籍左边的秘籍",
+            "雪落忍界没有发现目标秘籍"
+        ]
+    },
+    "雪落忍界进入了单局备战页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    11,
+                    2,
+                    423,
+                    157
+                ],
+                "expected": [
+                    "单局",
+                    "尚未开始"
+                ]
+            }
+        },
+        "timeout": 10000,
+        "next": [
+            "雪落忍界点击选择角色"
+        ],
+        "on_error": [
+            "雪落忍界初始战备调整失败准备直接进入下一章"
+        ]
+    },
+    "雪落忍界进入了选关页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    11,
+                    2,
+                    423,
+                    157
+                ],
+                "expected": [
+                    "战斗内用"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界核心节点"
+        ]
+    },
+    "雪落忍界进入了雪落忍界主页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    893,
+                    3,
+                    384,
+                    157
+                ],
+                "expected": [
+                    "商店",
+                    "排行榜",
+                    "任务"
+                ]
+            }
+        },
+        "next": [
+            "[JumpBack]创意工坊点击下一页_副本40",
+            "雪落忍界跳过检查每日任务",
+            "[JumpBack]雪落忍界在主页面则点击任务",
+            "雪落忍界点开了每日任务"
+        ]
+    },
+    "雪落忍界进入关卡后识别到选关": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    3,
+                    3,
+                    414,
+                    138
+                ],
+                "expected": [
+                    "战斗内用"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界退回雪落忍界主页面检查每日任务",
+            "雪落忍界核心节点"
+        ]
+    },
+    "雪落忍界进入集会所": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    646,
+                    362,
+                    631,
+                    355
+                ],
+                "template": [
+                    "集会所.png"
+                ],
+                "green_mask": true
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Click",
+            "param": {
+                "target_offset": [
+                    67,
+                    -20,
+                    -17,
+                    -2
+                ]
+            }
+        },
+        "post_wait_freezes": {
+            "time": 400,
+            "threshold": 0.8
+        },
+        "post_delay": 400,
+        "next": [
+            "雪落忍界集会所主页",
+            "[JumpBack]雪落忍界悬赏讨伐失败",
+            "雪落忍界进入集会所"
+        ]
+    },
+    "雪落忍界退回雪落忍界主页面检查每日任务": {
+        "enabled": true,
+        "next": [
+            "[JumpBack]雪落忍界点击暂时离开",
+            "[JumpBack]雪落忍界点击左上角退出",
+            "[JumpBack]雪落忍界点击右上角退出",
+            "雪落忍界打完一个boss后回到了雪落忍界主页面"
+        ]
+    },
+    "雪落忍界选完角色回到单局页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    13,
+                    8,
+                    435,
+                    133
+                ],
+                "expected": [
+                    "单局",
+                    "尚未开始"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界圣物宝箱暂无圣物配置页面",
+            "雪落忍界圣物宝箱页面",
+            "[JumpBack]雪落忍界点击圣物图鉴",
+            "[JumpBack]雪落忍界点击圣物图鉴宝箱"
+        ]
+    },
+    "雪落忍界重新识别到boss存活": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    780,
+                    43,
+                    112,
+                    55
+                ],
+                "expected": [
+                    "×\\d",
+                    "x\\d",
+                    "X\\d"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "雪落忍界bossfight"
+        ]
+    },
+    "雪落忍界集会所主页": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    21,
+                    3,
+                    379,
+                    132
+                ],
+                "template": [
+                    "集会所主页.png"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击雪落忍界",
+            "[JumpBack]雪落忍界集会所右滑计数"
+        ]
+    },
+    "雪落忍界集会所右滑": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    21,
+                    3,
+                    379,
+                    132
+                ],
+                "template": [
+                    "集会所主页.png"
+                ]
+            }
+        },
+        "pre_delay": 0,
+        "action": {
+            "type": "Swipe",
+            "param": {
+                "begin": [
+                    1260,
+                    400,
+                    1,
+                    1
+                ],
+                "end": [
+                    [
+                        700,
+                        400,
+                        1,
+                        1
+                    ]
+                ],
+                "end_hold": [
+                    400
+                ]
+            }
+        }
+    },
+    "雪落忍界集会所右滑计数": {
+        "recognition": {
+            "type": "Custom",
+            "param": {
+                "custom_recognition": "Count",
+                "custom_recognition_param": {
+                    "target": 10
+                }
+            }
+        },
+        "pre_delay": 0,
+        "post_delay": 0,
+        "next": [
+            "雪落忍界集会所右滑"
+        ]
+    },
+    "雪落忍界点击左上角退出": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "template": [
+                    "雪落忍界左上角退出.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击右上角退出": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    1148,
+                    0,
+                    131,
+                    122
+                ],
+                "template": [
+                    "雪落忍界右上角退出.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击暂时离开": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    446,
+                    149,
+                    389,
+                    423
+                ],
+                "expected": [
+                    "^暂时离开$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界多人模式核心节点": {
+        "timeout": 40000,
+        "next": [
+            "[JumpBack]雪落忍界点击刷新",
+            "[JumpBack]雪落忍界点击进入队伍按钮",
+            "[JumpBack]雪落忍界关闭好友邀请弹窗",
+            "[JumpBack]雪落忍界关闭个人信息弹窗",
+            "[JumpBack]雪落忍界点击准备",
+            "[JumpBack]雪落忍界关闭上次结算弹窗",
+            "雪落忍界识别到进入了战斗"
+        ],
+        "on_error": [
+            "任意位置开始雪落忍界"
+        ]
+    },
+    "雪落忍界点击刷新": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    919,
+                    217,
+                    213,
+                    100
+                ],
+                "expected": [
+                    "刷新"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击进入队伍按钮": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    909,
+                    247,
+                    247,
+                    257
+                ],
+                "template": [
+                    "雪落忍界加入队伍按钮.png"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界点击准备": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    930,
+                    596,
+                    345,
+                    116
+                ],
+                "expected": [
+                    "^准备$"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 2000
+    },
+    "雪落忍界关闭好友邀请弹窗": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    727,
+                    2,
+                    442,
+                    132
+                ],
+                "expected": [
+                    "好友"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    275,
+                    76,
+                    92,
+                    38
+                ]
+            }
+        }
+    },
+    "雪落忍界关闭个人信息弹窗": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    43,
+                    14,
+                    492,
+                    127
+                ],
+                "expected": [
+                    "个人信息"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    348,
+                    14,
+                    53,
+                    27
+                ]
+            }
+        }
+    },
+    "雪落忍界关闭上次结算弹窗": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    462,
+                    587,
+                    317,
+                    124
+                ],
+                "expected": [
+                    "点击此处返回"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界点击选择buff": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    134,
+                    492,
+                    1002,
+                    144
+                ],
+                "expected": [
+                    "选择"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        }
+    },
+    "雪落忍界战斗结束回到多人模式页面": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    532,
+                    541,
+                    574,
+                    152
+                ],
+                "expected": [
+                    "战斗加成",
+                    "创建队伍"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点开了多人模式"
+        ]
+    },
+    "任意位置开始雪落忍界": {
+        "next": [
+            "雪落忍界确认在主页面",
+            "[JumpBack]back"
+        ]
+    },
+    "雪落忍界对何罗神伤害高于400万": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    473,
+                    133,
+                    175,
+                    131
+                ],
+                "expected": [
+                    "^[4-9]\\d\\d万$"
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界点击一号雪花"
+        ]
+    },
+    "雪落忍界对何罗神伤害低于400万": {
+        "next": [
+            "雪落忍界多人模式核心节点"
+        ]
+    },
+    "雪落忍界点击一号雪花": {
+        "recognition": {
+            "type": "TemplateMatch",
+            "param": {
+                "roi": [
+                    472,
+                    106,
+                    689,
+                    155
+                ],
+                "template": [
+                    "雪落忍界亮雪花.png"
+                ],
+                "index": 0
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 600,
+        "next": [
+            "[JumpBack]雪落忍界点击雪花确定",
+            "[JumpBack]雪落忍界点击关闭纯净雪花",
+            "雪落忍界点击二号雪花"
+        ]
+    },
+    "雪落忍界点击雪花确定": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    435,
+                    561,
+                    442,
+                    157
+                ],
+                "expected": [
+                    "确定"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click"
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界点击关闭纯净雪花": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    10,
+                    79,
+                    1267,
+                    220
+                ],
+                "expected": [
+                    "雪花"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1182,
+                    339,
+                    31,
+                    63
+                ]
+            }
+        },
+        "post_delay": 1000
+    },
+    "雪落忍界任务完成": {
+        "next": [
+            "雪落忍界任务完成回到了主页面",
+            "[JumpBack]back"
+        ]
+    },
+    "雪落忍界识别到解锁天赋后则点击关闭": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    722,
+                    511,
+                    411,
+                    95
+                ],
+                "expected": [
+                    "解锁关联天赋"
+                ]
+            }
+        },
+        "action": {
+            "type": "Click",
+            "param": {
+                "target": [
+                    1165,
+                    85,
+                    23,
+                    18
+                ]
+            }
+        },
+        "next": [
+            "雪落忍界关闭圣物宝箱后回到单局页面"
+        ]
+    },
+    "雪落忍界关闭节点雪落忍界点击无量尊者": {
+        "action": {
+            "type": "Custom",
+            "param": {
+                "custom_action": "DisableNode",
+                "custom_action_param": {
+                    "node_name": "雪落忍界点击无量尊者"
+                }
+            }
+        }
+    },
+    "雪落忍界第二个boss真挂机结束": {
+        "timeout": 600000,
+        "next": [
+            "[JumpBack]雪落忍界调用fight",
+            "[JumpBack]雪落忍界点击选择buff",
+            "[JumpBack]雪落忍界结算确定返回按钮",
+            "[JumpBack]雪落忍界再再次发现boss",
+            "雪落忍界战斗结束回到多人模式页面"
+        ]
+    },
+    "雪落忍界再再次发现boss": {
+        "recognition": {
+            "type": "OCR",
+            "param": {
+                "roi": [
+                    780,
+                    43,
+                    112,
+                    55
+                ],
+                "expected": [
+                    "×\\d",
+                    "x\\d",
+                    "X\\d"
+                ]
+            }
+        },
+        "next": [
+            "bossfight"
+        ]
+    }
+}
